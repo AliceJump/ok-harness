@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ok-harness"
-version = "0.2.0"
+version = "1.0.0"
 description = "Standalone dsh-style Web/Desktop Agent Coding Workbench for the ok-script ecosystem: reversible plugin runtime, Creator Mode, live vision coordinate ruler, Split template exporter, hot-reload loop, and multi-repo doctor/smoke."
 readme = "README.md"
 requires-python = ">=3.11"
