@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-pack="astral">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta id="meta-theme-color" name="theme-color" content="#0b0f17" />
+  <title>ok-harness · ok-script 专属 Agent 编码与视觉工作台</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230d1522'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='%234ae0ba' stroke-opacity='.45' stroke-width='2'/%3E%3Cpath d='M16 24v-8h8M48 24v-8h-8M16 40v8h8M48 40v8h-8' fill='none' stroke='%234ae0ba' stroke-width='3.2' stroke-linecap='square'/%3E%3Ccircle cx='32' cy='32' r='8.5' fill='none' stroke='%23ebfbff' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='2.8' fill='%234ae0ba'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Unified Crisp 1.6px-Stroke Vector SVG Sprite Sheet (Zero Emoji Clutter) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+    <symbol id="i-starwheel" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5v3M10 14.5v3M3.5 6.2l2.6 1.5M13.9 12.3l2.6 1.5M16.5 6.2l-2.6 1.5M6.1 12.3l-2.6 1.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 20 20"><path d="M10 2.5a7.5 7.5 0 1 0 0 15c1.1 0 1.9-.8 1.9-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.4-.7-.4-1.1 0-1 .8-1.8 1.8-1.8h1.5a3.2 3.2 0 0 0 3.2-3.2C17.5 5.3 14.1 2.5 10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6.7" cy="8.5" r="1.1" fill="currentColor"/><circle cx="9.6" cy="6.3" r="1.1" fill="currentColor"/><circle cx="13" cy="7.5" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.4l.9 1.7 1.9.4.8-1.6 1.9 1.1-.5 1.8 1.3 1.3 1.8-.5 1.1 1.9-1.6.8.4 1.9 1.7.9-.8 2-1.8-.3-1.1 1.4.7 1.7-1.8 1.1-1.1-1.5-1.9.2-.7 1.7H8.9l-.7-1.7-1.9-.2-1.1 1.5-1.8-1.1.7-1.7-1.1-1.4-1.8.3-.8-2 1.7-.9.4-1.9-1.6-.8 1.1-1.9 1.8.5 1.3-1.3-.5-1.8 1.9-1.1.8 1.6 1.9-.4.9-1.7Z" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.8" cy="8.8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4.2 4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 20 20"><path d="M10 4.2v11.6M4.2 10h11.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 20 20"><path d="M16.2 9.4A6.3 6.3 0 1 1 14.4 5M16.3 3.4v3.4h-3.4" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-doctor" viewBox="0 0 20 20"><path d="M10 2.6 16 5v4.7c0 3.9-2.5 6.8-6 7.9-3.5-1.1-6-4-6-7.9V5l6-2.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m7.3 10.1 1.9 1.9 3.6-3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-smoke" viewBox="0 0 20 20"><path d="M7.5 3.2h5M8.4 3.2v4.1l-4.2 6.9a1.7 1.7 0 0 0 1.5 2.6h8.6a1.7 1.7 0 0 0 1.5-2.6l-4.2-6.9V3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.4 12.6h7.2" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-code" viewBox="0 0 20 20"><path d="m6.8 6.2-4 3.8 4 3.8M13.2 6.2l4 3.8-4 3.8M11.2 4.2 8.8 15.8" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 20 20"><path d="M3.2 4.8A1.8 1.8 0 0 1 5 3h10a1.8 1.8 0 0 1 1.8 1.8v7.4A1.8 1.8 0 0 1 15 14H8.2l-3.8 3v-3H5a1.8 1.8 0 0 1-1.8-1.8V4.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-fleet" viewBox="0 0 20 20"><rect x="2.8" y="3" width="6.2" height="6.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6.2" height="6.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2.8" y="11" width="6.2" height="6.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6.2" height="6.2" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-target" viewBox="0 0 20 20"><path d="M3.2 6.8V3.2h3.6M16.8 6.8V3.2h-3.6M3.2 13.2v3.6h3.6M16.8 13.2v3.6h-3.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/><circle cx="10" cy="10" r="3.2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 20 20"><path d="M3 6.5A1.7 1.7 0 0 1 4.7 4.8h2l1.1-1.6h4.4l1.1 1.6h2A1.7 1.7 0 0 1 17 6.5v8.2a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 14.7V6.5Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10.5" r="2.8" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-film" viewBox="0 0 20 20"><rect x="2.8" y="4" width="14.4" height="12" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8.4 7.4 4.4 2.6-4.4 2.6V7.4Z" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 20 20"><path d="M3.2 10s2.6-4.6 6.8-4.6S16.8 10 16.8 10s-2.6 4.6-6.8 4.6S3.2 10 3.2 10Z" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m4.2 15.8 11.6-11.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 20 20"><path d="M11.2 2.4 4.8 10.8h4.6l-.6 6.8 6.4-8.4h-4.6l.6-6.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plugin" viewBox="0 0 20 20"><path d="M7.2 3.5v3M12.8 3.5v3M5.2 6.5h9.6v3.6a4.8 4.8 0 0 1-4.8 4.8v2.6" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.2 6.5v3.6a4.8 4.8 0 0 0 4.8 4.8" fill="none" stroke="currentColor" stroke-width="1.55"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 20 20"><path d="M10 3.2 17 7l-7 3.8L3 7l7-3.8ZM3 10.6l7 3.8 7-3.8M3 14l7 3.8 7-3.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-git" viewBox="0 0 20 20"><circle cx="6" cy="5.2" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="14.8" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="14.2" cy="8.6" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 7v6M14.2 10.4c0 2.2-1.8 3-8.2 3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 13H4a1.5 1.5 0 0 1-1.5-1.5V4A1.5 1.5 0 0 1 4 2.5h7.5A1.5 1.5 0 0 1 13 4v.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 20 20"><path d="M10 15.8V4.4M5.4 8.8 10 4.2l4.6 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 20 20"><rect x="5.2" y="5.2" width="9.6" height="9.6" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-play" viewBox="0 0 20 20"><path d="m6.2 4.6 9.2 5.4-9.2 5.4V4.6Z" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 20 20"><path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <div class="app-frame">
+    <div class="workbench">
+      <!-- Left Engineering Rail: Brand, Workspace Selector, Compact Repo Vital Card, Sessions -->
+      <aside class="left-rail">
+        <div class="brand-bar">
+          <div class="brand-ident">
+            <div class="brand-emblem" aria-hidden="true">
+              <svg viewBox="0 0 28 28" class="emblem-svg">
+                <path d="M5 10V5h5M23 10V5h-5M5 18v5h5M23 18v5h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square"/>
+                <circle cx="14" cy="14" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <div class="brand-copy">
+              <div class="brand-row">
+                <span class="brand-name">ok-harness</span>
+                <span class="ver-tag">v1.0</span>
+              </div>
+              <div class="brand-sub">ok-script 编码与视觉工作台</div>
+            </div>
+          </div>
+          <div class="brand-tools">
+            <button id="btn-cmd-palette" class="icon-btn" data-tip="全局命令与跳仓检索 (Ctrl+K)" aria-label="命令面板">
+              <svg class="ico"><use href="#i-search"/></svg>
+            </button>
+            <button id="btn-theme-pack" class="icon-btn" data-tip="切换主题包：星轨深空 / 樱落暮色 / 极夜霓虹 / 珍珠柔光" aria-label="切换主题">
+              <svg class="ico"><use href="#i-palette"/></svg>
+            </button>
+            <button id="btn-settings" class="icon-btn" data-tip="模型服务与 DPAPI 加密密钥设置" aria-label="设置">
+              <svg class="ico"><use href="#i-gear"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <section class="rail-block">
+          <div class="block-head">
+            <span id="ws-count-label" class="eyebrow-label">目标工作区</span>
+            <button id="btn-refresh-ws" class="quiet-link" data-tip="重新扫描当前工作区下的 ok-* 仓库">
+              <svg class="ico-xs"><use href="#i-refresh"/></svg><span>刷新</span>
+            </button>
+          </div>
+          <select id="workspace-select" class="ctrl-select"></select>
+          <div id="workspace-meta" class="ws-vital-card reveal-card"></div>
+        </section>
+
+        <section class="rail-block sessions-block">
+          <div class="block-head">
+            <span class="eyebrow-label">工作会话</span>
+            <button id="btn-new-session" class="ghost-pill" data-tip="在当前仓库新建独立编码会话 (Ctrl+N)">
+              <svg class="ico-xs"><use href="#i-plus"/></svg><span>新建</span>
+            </button>
+          </div>
+
+          <label class="creator-switch-card reveal-card" data-tip="开启后 Agent 可在对话中直接编写 Python 插件，热挂载新工具与右侧交互卡片，停用即无痕回滚">
+            <input type="checkbox" id="chk-creator-mode" class="sr-only" />
+            <span class="ok-switch-ui"><span class="ok-switch-knob"></span></span>
+            <span class="creator-copy">
+              <strong>Creator Mode</strong>
+              <small>对话即写热插拔插件</small>
+            </span>
+          </label>
+
+          <div id="session-list" class="session-list"></div>
+        </section>
+      </aside>
+
+      <!-- Center Coaxial Stage: Breathing Crown Header + Adaptive Anomaly Ribbon + 3 Views -->
+      <main class="center-stage">
+        <header class="coaxial-header">
+          <div class="crown-cluster">
+            <button id="crown-lamp" class="crown-lamp" data-lamp="active" aria-label="系统健康呼吸灯">
+              <span class="crown-halo"></span>
+              <span class="crown-core"></span>
+            </button>
+
+            <nav id="center-view-tabs" class="spring-tabs" aria-label="中枢视图切换">
+              <button class="spring-tab active" data-view="view-chat">
+                <svg class="ico-sm"><use href="#i-chat"/></svg><span>工程与对话</span>
+              </button>
+              <button class="spring-tab" data-view="view-code">
+                <svg class="ico-sm"><use href="#i-code"/></svg><span>源码 &amp; Diff</span><span id="dirty-badge" class="tab-count" hidden>0</span>
+              </button>
+              <button class="spring-tab" data-view="view-fleet">
+                <svg class="ico-sm"><use href="#i-fleet"/></svg><span>16 仓矩阵</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="header-right-cluster">
+            <div class="model-capsule" data-tip="当前会话绑定的推理入口与模型（自动同步至左侧会话卡）">
+              <span id="provider-dot" class="dot-ind offline"></span>
+              <select id="provider-select" class="bare-select" aria-label="模型服务商"></select>
+              <span class="sep-slash">/</span>
+              <input id="model-input" list="model-datalist" class="bare-input" placeholder="模型 ID" aria-label="模型 ID" />
+              <datalist id="model-datalist"></datalist>
+              <select id="effort-select" class="bare-select effort-sel" aria-label="推理强度">
+                <option value="low">Low</option>
+                <option value="medium" selected>Med</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+
+            <button id="btn-open-radial" class="starwheel-btn" data-tip="呼出六扇区星盘快捷轮 (按住 Alt+Q 或画布中键)">
+              <svg class="ico"><use href="#i-starwheel"/></svg><span>星盘</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ok-ap-lite style Adaptive Single-Line Diagnostic Ribbon (hidden when clean) -->
+        <div id="diagnostic-ribbon" class="diagnostic-ribbon" hidden>
+          <span id="diag-ribbon-dot" class="ribbon-dot"></span>
+          <span id="diag-ribbon-text" class="ribbon-msg"></span>
+          <div id="diag-ribbon-actions" class="ribbon-actions"></div>
+        </div>
+
+        <!-- View 1: Engineering Cockpit + Agent Conversation Stream -->
+        <section id="view-chat" class="stage-view active">
+          <div id="chat-scroll" class="chat-scroll">
+            <div id="cockpit-toggle-strip" class="cockpit-toggle-strip" hidden>
+              <button id="btn-toggle-cockpit" class="ghost-pill">
+                <svg class="ico-xs"><use href="#i-layers"/></svg><span id="lbl-toggle-cockpit">展开仓库工程总览</span>
+              </button>
+              <span id="cockpit-mini-summary" class="muted-mono"></span>
+            </div>
+
+            <!-- High-Density Workspace Engineering Cockpit (Replaces Empty Black Void!) -->
+            <section id="workspace-cockpit" class="cockpit-shell">
+              <div id="cockpit-hero" class="cockpit-hero reveal-card"></div>
+
+              <div class="cockpit-grid">
+                <!-- Left Column: AST-Parsed Registered Tasks & Config Schema Matrix -->
+                <div class="cockpit-panel reveal-card">
+                  <div class="panel-head">
+                    <div>
+                      <div class="panel-title">已注册任务与配置架构</div>
+                      <div class="panel-sub">AST 实时解析 <code>config.py</code> · 单击跳转源码幽灵注释</div>
+                    </div>
+                    <div id="task-filter-pills" class="seg-pills">
+                      <button class="seg-pill active" data-kind="all">全部</button>
+                      <button class="seg-pill" data-kind="onetime">一次性</button>
+                      <button class="seg-pill" data-kind="trigger">触发</button>
+                      <button class="seg-pill" data-kind="tab">Tab</button>
+                    </div>
+                  </div>
+                  <div id="cockpit-task-list" class="cockpit-task-list"></div>
+                </div>
+
+                <!-- Right Column: Convention Provenance Chain + Offline-First Deterministic Actions -->
+                <div class="cockpit-col-right">
+                  <div class="cockpit-panel reveal-card">
+                    <div class="panel-head">
+                      <div>
+                        <div class="panel-title">项目约定取值链</div>
+                        <div class="panel-sub"><code>toolkit.json</code> &gt; <code>config.py</code> &gt; 默认回退</div>
+                      </div>
+                    </div>
+                    <div id="cockpit-conventions" class="convention-table"></div>
+                  </div>
+
+                  <div class="action-bento-4">
+                    <button class="bento-act reveal-card" id="act-bento-doctor">
+                      <svg class="ico"><use href="#i-doctor"/></svg>
+                      <div>
+                        <strong>Doctor 体检守卫</strong>
+                        <small>静态契约与配置删键核验</small>
+                      </div>
+                    </button>
+                    <button class="bento-act reveal-card" id="act-bento-smoke">
+                      <svg class="ico"><use href="#i-smoke"/></svg>
+                      <div>
+                        <strong>离屏 Qt Smoke</strong>
+                        <small>零污染验证全任务导入</small>
+                      </div>
+                    </button>
+                    <button class="bento-act reveal-card" id="act-bento-zncc">
+                      <svg class="ico"><use href="#i-target"/></svg>
+                      <div>
+                        <strong>ZNCC 实机对拍</strong>
+                        <small>Top-5 峰值与误检裕度</small>
+                      </div>
+                    </button>
+                    <button class="bento-act reveal-card" id="act-bento-code">
+                      <svg class="ico"><use href="#i-code"/></svg>
+                      <div>
+                        <strong>源码幽灵检视</strong>
+                        <small>行内展开语言键与模板</small>
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <div id="chat-stream" class="chat-stream"></div>
+          </div>
+
+          <footer class="composer-dock">
+            <div class="composer-bar-top">
+              <div class="slash-chips">
+                <button class="slash-chip" data-cmd="/doctor" data-tip="离线立即执行当前仓库静态体检与 Git 配置迁移检查">/doctor 体检</button>
+                <button class="slash-chip" data-cmd="/smoke" data-tip="离线立即在隔离临时目录运行 QT_QPA_PLATFORM=offscreen 冒烟">/smoke 冒烟</button>
+                <button class="slash-chip" data-cmd="/zncc" data-tip="离线立即对右侧当前画面选区执行 ZNCC 模板匹配置信度对拍">/zncc 对拍</button>
+                <button class="slash-chip" data-cmd="/diff" data-tip="打开当前工作区 Git 修改统计与 Unified Diff">/diff 变更</button>
+                <button class="slash-chip" data-prompt="对当前工作区执行 ok_project_doctor 体检与 ok_inspect_task_registry 架构盘点，指出所有升级隐患并给出修复方案。">Agent 全面诊断</button>
+              </div>
+              <span id="run-indicator" class="run-pulse" hidden>
+                <span class="pulse-dot"></span><span>Agent 正在推理与调用工具…</span>
+              </span>
+            </div>
+            <div class="composer-box">
+              <textarea id="chat-input" rows="2" placeholder="输入开发指令（如：编写新 BaseTask、修复 3.x ok.ui.qt.kit 适配、用 Creator Mode 造插件）或输入 /doctor /smoke /zncc 离线直跑…"></textarea>
+              <div class="composer-actions">
+                <button id="btn-stop" type="button" class="stop-pill" hidden data-tip="中止当前推理与后续工具执行">
+                  <svg class="ico-xs"><use href="#i-stop"/></svg><span>停止</span>
+                </button>
+                <button id="btn-send" type="button" class="send-orb" data-tip="发送指令 (Enter 发送, Shift+Enter 换行)" aria-label="发送">
+                  <svg class="ico"><use href="#i-send"/></svg>
+                </button>
+              </div>
+            </div>
+          </footer>
+        </section>
+
+        <!-- View 2: Source Code Viewer (with ok-script-toolkit Ghost Inlay Hints) & Git Unified Diff -->
+        <section id="view-code" class="stage-view">
+          <div class="view-toolbar">
+            <div class="toolbar-left">
+              <div id="code-submode-pills" class="seg-pills">
+                <button class="seg-pill active" data-submode="source">源码 + 幽灵注释</button>
+                <button class="seg-pill" data-submode="diff">Git Diff</button>
+              </div>
+              <select id="code-file-select" class="ctrl-select compact-w"></select>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-refresh-code" class="ghost-pill">
+                <svg class="ico-xs"><use href="#i-refresh"/></svg><span>刷新</span>
+              </button>
+              <button id="btn-ask-agent-file" class="ghost-pill accent">
+                <svg class="ico-xs"><use href="#i-chat"/></svg><span>送入对话审查</span>
+              </button>
+            </div>
+          </div>
+          <div id="code-meta-strip" class="sub-info-strip"></div>
+          <div id="code-body" class="code-scroll"></div>
+        </section>
+
+        <!-- View 3: 16-Repo Panorama Matrix -->
+        <section id="view-fleet" class="stage-view">
+          <div class="view-toolbar">
+            <div class="toolbar-left">
+              <span class="panel-title">本机 ok-script 生态全景矩阵</span>
+              <div id="fleet-filter-pills" class="seg-pills">
+                <button class="seg-pill active" data-fkind="all">全部仓库</button>
+                <button class="seg-pill" data-fkind="3.x-kit">3.x Kit</button>
+                <button class="seg-pill" data-fkind="2.x">2.x 系列</button>
+                <button class="seg-pill" data-fkind="other">原生 &amp; 工具链</button>
+              </div>
+            </div>
+            <div class="toolbar-right">
+              <button id="btn-batch-doctor" class="ghost-pill accent">
+                <svg class="ico-xs"><use href="#i-doctor"/></svg><span>全仓批量静态体检</span>
+              </button>
+            </div>
+          </div>
+          <div class="fleet-scroll">
+            <table class="fleet-table">
+              <thead>
+                <tr>
+                  <th>仓库名称</th>
+                  <th>代数 / 版本</th>
+                  <th>UI 技术栈</th>
+                  <th>任务编排 (单次/触发/Tab)</th>
+                  <th>工程契约</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="fleet-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- Right Precision Vision Lab & Studio Dock -->
+      <aside class="right-dock">
+        <nav id="dock-tabs" class="spring-tabs dock-nav" aria-label="右侧专精工作台">
+          <button class="spring-tab active" data-tab="tab-vision">视觉台</button>
+          <button class="spring-tab" data-tab="tab-reload">热重载</button>
+          <button class="spring-tab" data-tab="tab-assets">资源库</button>
+          <button class="spring-tab" data-tab="tab-gate">质量门</button>
+          <button class="spring-tab" data-tab="tab-plugins">插件坊</button>
+        </nav>
+
+        <!-- Tab 1: Precision Vision Lab (24x Zoom, 13x13 Loupe, Astral Brackets, ZNCC Live Tester, 0.1s Carousel, UID Mask) -->
+        <section id="tab-vision" class="dock-pane active">
+          <div class="pane-bar">
+            <button id="btn-mcp-shot" class="ghost-pill accent" data-tip="通过运行中 ok mcp 实时捕获最新游戏画面">
+              <svg class="ico-xs"><use href="#i-camera"/></svg><span>抓帧</span>
+            </button>
+            <button id="btn-carousel-toggle" class="ghost-pill" data-tip="按 100ms 间隔循环轮播近 10 张截图（选框保持不动，核验动态流光按钮边界）">
+              <svg class="ico-xs"><use href="#i-film"/></svg><span>0.1s 轮播</span>
+            </button>
+            <button id="btn-uid-mask" class="ghost-pill" data-tip="仿 ok-ap-lite 对左下角 UID 敏感区自动像素化打码并生成脱敏副本">
+              <svg class="ico-xs"><use href="#i-shield"/></svg><span>UID 打码</span>
+            </button>
+            <button id="btn-zoom-reset" class="ghost-pill" data-tip="复位画布缩放至自适应 1.0× (也可双击画布)">1:1</button>
+            <label class="ghost-pill file-lbl" data-tip="导入本地 PNG 或在任意处按 Ctrl+V 粘贴剪贴板截图">
+              <span>贴图</span><input type="file" id="file-shot-input" accept="image/png" hidden />
+            </label>
+          </div>
+
+          <div class="shot-picker-row">
+            <select id="shot-select" class="ctrl-select flex-1"></select>
+            <label class="inline-switch" data-tip="在画布上以琥珀色角标叠加显示同图已登记的全部 COCO 标注框（单击可选中）">
+              <input type="checkbox" id="chk-show-coco" class="sr-only" checked />
+              <span class="ok-switch-ui mini"><span class="ok-switch-knob"></span></span>
+              <span>COCO</span>
+            </label>
+          </div>
+
+          <div id="shot-filmstrip" class="shot-filmstrip"></div>
+
+          <div class="vision-stage-wrap" id="vision-canvas-wrap">
+            <canvas id="vision-canvas"></canvas>
+            <div id="vision-empty" class="empty-state" hidden>
+              <svg class="ico-lg"><use href="#i-target"/></svg>
+              <div>选择项目截图、点「抓帧」或按 <code>Ctrl+V</code> 粘贴画面<br/>滚轮 <code>1×–24×</code> 缩放 · 右键平移 · 拖拽测量归一化坐标</div>
+            </div>
+          </div>
+
+          <!-- Pixel Loupe + Color/HSV + Precision Coordinate Readout -->
+          <div class="loupe-inspector-card reveal-card">
+            <div class="loupe-box">
+              <canvas id="loupe-canvas" width="78" height="78"></canvas>
+              <span id="loupe-zoom-tag" class="loupe-tag">1.0×</span>
+            </div>
+            <div class="loupe-telemetry">
+              <div class="tele-row">
+                <span class="tele-k">像素 / 色值</span>
+                <span class="tele-v">
+                  <span id="cursor-xy-text">(0, 0)</span>
+                  <span id="color-swatch" class="color-chip"></span>
+                  <code id="cursor-color-text">#000000 · HSV(0°,0%,0%)</code>
+                </span>
+              </div>
+              <div class="tele-row">
+                <span class="tele-k">归一化 (0..1)</span>
+                <code id="norm-coords-text" class="tele-code">0.2500, 0.2500, 0.7500, 0.7500</code>
+              </div>
+              <div class="tele-row">
+                <span class="tele-k">中心 / BBox</span>
+                <code id="pixel-coords-text" class="tele-code">c=(0.5000, 0.5000) · [0, 0, 0, 0]</code>
+              </div>
+              <div class="copy-strip-5">
+                <button id="btn-copy-norm" class="micro-btn" data-tip="复制 x, y, to_x, to_y 归一化四元组">归一化</button>
+                <button id="btn-copy-click" class="micro-btn" data-tip="复制 self.click_relative(cx, cy)">click_rel</button>
+                <button id="btn-copy-box" class="micro-btn" data-tip="复制 self.box_of_screen(...)">Box</button>
+                <button id="btn-copy-hsv" class="micro-btn" data-tip="复制当前准星像素 RGB / HSV 采样值">色值</button>
+                <button id="btn-send-box-agent" class="micro-btn accent" data-tip="将当前截图路径、归一化坐标与像素框送入对话输入栏">↗ 对话</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live ZNCC Template Match & Ambiguity Tester -->
+          <div class="studio-card reveal-card">
+            <div class="card-head-row">
+              <span class="card-title">ZNCC 模板匹配置信度对拍</span>
+              <div class="inline-controls">
+                <span class="muted-xs">阈值</span>
+                <input id="zncc-threshold" type="number" min="0.4" max="0.99" step="0.02" value="0.80" class="num-input" />
+                <label class="inline-switch" data-tip="同时在当前工作区最近 8 张截图上批量回放测试命中率">
+                  <input type="checkbox" id="chk-zncc-replay" class="sr-only" />
+                  <span class="ok-switch-ui mini"><span class="ok-switch-knob"></span></span>
+                  <span>跨图回放</span>
+                </label>
+                <button id="btn-run-zncc" class="ghost-pill accent">
+                  <svg class="ico-xs"><use href="#i-target"/></svg><span>实测对拍</span>
+                </button>
+              </div>
+            </div>
+            <div id="zncc-results" class="zncc-results">
+              <div class="muted-xs">框选目标或从「资源库」点选模板后点击「实测对拍」，画布将触发 AR 锁定准心并输出 Top-5 峰值与误检裕度。</div>
+            </div>
+          </div>
+
+          <!-- Atomic Split Template & FeatureList.py Publisher -->
+          <div class="studio-card reveal-card">
+            <div class="card-head-row">
+              <span class="card-title">发布 Split 模板 (<code>&lt;name&gt;_&lt;W&gt;x&lt;H&gt;_&lt;x&gt;_&lt;y&gt;.png</code>)</span>
+              <label class="inline-switch" data-tip="仿 ok-ap-lite 导出时原子更新 FeatureList.py / labelEnum.path">
+                <input type="checkbox" id="chk-sync-enum" class="sr-only" checked />
+                <span class="ok-switch-ui mini"><span class="ok-switch-knob"></span></span>
+                <span>同步 FeatureList</span>
+              </label>
+            </div>
+            <div class="export-row">
+              <input id="split-feature-name" class="ctrl-input flex-1" placeholder="特征标识符，如 confirm_btn" />
+              <select id="split-target-dir" class="ctrl-select dir-sel">
+                <option value="assets/templates">assets/templates</option>
+                <option value="ok_tasks/assets/templates">ok_tasks/assets/templates</option>
+              </select>
+              <button id="btn-export-split" class="ghost-pill accent">导出并登记</button>
+            </div>
+            <div id="split-export-status" class="status-line"></div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Live ok mcp Hot-Reload & Probe Console -->
+        <section id="tab-reload" class="dock-pane">
+          <div class="studio-card reveal-card">
+            <div class="card-head-row">
+              <div class="inline-controls">
+                <span id="ok-mcp-badge" class="pill-tag warn">未连接</span>
+                <code id="ok-mcp-url" class="muted-mono">127.0.0.1:8765/mcp</code>
+              </div>
+              <button id="btn-mcp-list-tasks" class="quiet-link">
+                <svg class="ico-xs"><use href="#i-refresh"/></svg><span>刷新</span>
+              </button>
+            </div>
+            <div class="pane-bar" style="margin-top:8px">
+              <button id="btn-mcp-start" class="ghost-pill accent">
+                <svg class="ico-xs"><use href="#i-play"/></svg><span>启动 / 连接 ok mcp</span>
+              </button>
+              <button id="btn-mcp-stop" class="ghost-pill danger">
+                <svg class="ico-xs"><use href="#i-stop"/></svg><span>退出运行时</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="studio-card reveal-card">
+            <div class="card-head-row">
+              <span class="card-title">已注册运行时任务 (勾选局部重载或全量重载)</span>
+              <button id="btn-reload-tasks" class="ghost-pill accent">
+                <svg class="ico-xs"><use href="#i-bolt"/></svg><span>reload_tasks</span>
+              </button>
+            </div>
+            <div id="mcp-tasks-list" class="scroll-box"></div>
+          </div>
+
+          <div class="studio-card reveal-card">
+            <div class="card-head-row">
+              <span class="card-title">实机探测控制台 (<code>run_code</code> · <code>self=BaseTask</code>)</span>
+              <button id="btn-run-probe" class="ghost-pill">
+                <svg class="ico-xs"><use href="#i-play"/></svg><span>执行</span>
+              </button>
+            </div>
+            <textarea id="probe-code-input" class="code-area" rows="4">frame = self.next_frame()
+frame.shape if frame is not None else "no_frame"</textarea>
+            <pre id="probe-output" class="console-pre">等待执行…</pre>
+            <button id="btn-send-error-to-agent" class="ghost-pill full-w">将最近探测回执与错误截图移交 Agent 闭环修复</button>
+          </div>
+        </section>
+
+        <!-- Tab 3: Template Thumbnail Gallery & 6-Locale self.lang / OCR Dictionary -->
+        <section id="tab-assets" class="dock-pane">
+          <div class="pane-bar">
+            <div class="seg-pills">
+              <button id="btn-subtab-tpl" class="seg-pill active">模板库</button>
+              <button id="btn-subtab-lang" class="seg-pill">self.lang &amp; OCR</button>
+            </div>
+            <input id="asset-search-input" class="ctrl-input flex-1" placeholder="检索模板名 / 语言键 / 六语译文…" />
+          </div>
+          <div id="asset-count-bar" class="muted-xs"></div>
+          <div id="tpl-gallery" class="tpl-grid"></div>
+          <div id="lang-gallery" class="stack-list" hidden></div>
+        </section>
+
+        <!-- Tab 4: Quality Gate (Doctor, Config Key Migration Guard, Offscreen Smoke, Unit Tests) -->
+        <section id="tab-gate" class="dock-pane">
+          <div class="pane-bar wrap">
+            <button id="btn-run-doctor" class="ghost-pill accent">
+              <svg class="ico-xs"><use href="#i-doctor"/></svg><span>Doctor 体检</span>
+            </button>
+            <button id="btn-run-migration" class="ghost-pill">
+              <svg class="ico-xs"><use href="#i-git"/></svg><span>配置键迁移 (HEAD)</span>
+            </button>
+            <button id="btn-run-smoke" class="ghost-pill">
+              <svg class="ico-xs"><use href="#i-smoke"/></svg><span>离屏 Smoke</span>
+            </button>
+            <button id="btn-run-tests" class="ghost-pill">运行单测</button>
+          </div>
+          <div id="gate-results" class="stack-list">
+            <div class="empty-state compact">点击上方工序执行零污染体检、持久化配置删键核验或离屏 Qt 冒烟测试。</div>
+          </div>
+        </section>
+
+        <!-- Tab 5: Cordis-Style Reversible Plugin Workshop & Creator UI Slots -->
+        <section id="tab-plugins" class="dock-pane">
+          <div id="custom-ui-slots" class="stack-list"></div>
+
+          <div class="card-head-row">
+            <span class="eyebrow-label">可逆热插拔插件宿主</span>
+            <button id="btn-toggle-plugin-editor" class="ghost-pill accent">
+              <svg class="ico-xs"><use href="#i-plus"/></svg><span>新建插件</span>
+            </button>
+          </div>
+
+          <div id="plugin-editor-drawer" class="studio-card" hidden>
+            <input id="new-plugin-slug" class="ctrl-input mb-6" placeholder="英文标识 slug (如 task_auditor)" />
+            <input id="new-plugin-name" class="ctrl-input mb-6" placeholder="显示名称 (如 任务配置审计器)" />
+            <textarea id="new-plugin-code" class="code-area" rows="8">from pathlib import Path
+
+def apply(ctx):
+    def count_tasks(args, workspace_dir):
+        tasks_dir = Path(workspace_dir) / "src"
+        py_files = list(tasks_dir.rglob("*Task*.py")) if tasks_dir.is_dir() else []
+        return {"workspace": Path(workspace_dir).name, "task_file_count": len(py_files), "sample": [p.name for p in py_files[:10]]}
+
+    ctx.register_tool(
+        "custom_count_task_files",
+        "统计当前仓库 src 下包含 Task 命名的模块数量",
+        {"type": "object", "properties": {}},
+        count_tasks,
+    )
+    ctx.register_ui_slot(
+        "card",
+        "任务文件统计卡片",
+        "Creator Mode 动态槽位：一键统计当前仓库任务模块数",
+        badge="Custom",
+        actions=[{"label": "立即统计", "tool": "custom_count_task_files", "args": {}}],
+    )</textarea>
+            <div class="pane-bar">
+              <button id="btn-save-plugin" class="ghost-pill accent">编译并热挂载</button>
+              <button id="btn-cancel-plugin" class="ghost-pill">收起</button>
+            </div>
+          </div>
+
+          <div id="plugins-list" class="stack-list"></div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Bottom Engineering Telemetry Status Bar -->
+    <footer id="status-bar" class="status-bar">
+      <div class="sb-left">
+        <span id="sb-repo" class="sb-item strong">OK-AzurPromilia</span>
+        <span id="sb-git" class="sb-item"><svg class="ico-xs"><use href="#i-git"/></svg><span>main · clean</span></span>
+        <span id="sb-mcp" class="sb-item">ok mcp: 待机</span>
+        <span id="sb-ambient" class="sb-item" data-tip="ok-ap-lite 变色龙实时画面色调采样（自动避开 [346°, 18°] 错误红禁区）">
+          <span id="sb-ambient-dot" class="ambient-swatch"></span>
+          <span id="sb-ambient-text">环境色 #4AE0BA</span>
+        </span>
+      </div>
+      <div class="sb-right">
+        <span id="sb-pack" class="sb-item clickable" data-tip="点击循环切换四套内置主题包">主题: 星轨深空</span>
+        <span class="sb-item muted"><code>Alt+Q</code> 星盘 · <code>Ctrl+K</code> 检索 · <code>Ctrl+V</code> 贴图</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ctrl+K Global Command & Workspace Palette -->
+  <div id="cmd-modal" class="modal-backdrop" hidden>
+    <div class="cmd-card">
+      <div class="cmd-input-row">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="cmd-search-input" class="cmd-input" placeholder="跳转 16 个 ok-* 仓库、打开任务源码、切换主题包或执行离线工序…" autocomplete="off" />
+        <kbd class="kbd-tag">ESC</kbd>
+      </div>
+      <div id="cmd-list" class="cmd-list"></div>
+    </div>
+  </div>
+
+  <!-- Provider & Windows DPAPI Encrypted Key Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow-label">MODEL ACCESS &amp; DPAPI VAULT</div>
+          <h3>模型服务与外观偏好</h3>
+        </div>
+        <button id="btn-close-settings" class="icon-btn" aria-label="关闭"><svg class="ico"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-picker-strip">
+          <span class="field-lbl">内置主题包</span>
+          <div id="theme-pack-grid" class="seg-pills">
+            <button type="button" class="seg-pill active" data-set-pack="astral">星轨深空</button>
+            <button type="button" class="seg-pill" data-set-pack="sakura">樱落暮色</button>
+            <button type="button" class="seg-pill" data-set-pack="neon">极夜霓虹</button>
+            <button type="button" class="seg-pill" data-set-pack="pearl">珍珠柔光</button>
+          </div>
+          <label class="inline-switch" style="margin-top:8px">
+            <input type="checkbox" id="chk-ambient-adaptive" class="sr-only" checked />
+            <span class="ok-switch-ui mini"><span class="ok-switch-knob"></span></span>
+            <span>开启变色龙画面色调联动（随当前游戏截图自适应调整微光主色）</span>
+          </label>
+        </div>
+
+        <p class="field-hint">本机 <code>codex-muti</code> 自动只读复用 <code>%LOCALAPPDATA%\AgentDesk\api-key.dpapi</code>；自定义 API Key 通过 Windows DPAPI 绑定当前用户加密落盘，前端永不回显明文。</p>
+
+        <div class="field-group">
+          <label class="field-lbl">选择或新建 Provider</label>
+          <select id="cfg-provider-id" class="ctrl-select"></select>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-lbl">显示名称</label>
+            <input id="cfg-provider-name" class="ctrl-input" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">协议类型</label>
+            <select id="cfg-provider-protocol" class="ctrl-select">
+              <option value="responses">Responses SSE (/responses)</option>
+              <option value="chat_completions">Chat Completions SSE (/chat/completions)</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-lbl">API Base URL</label>
+          <input id="cfg-provider-url" class="ctrl-input" placeholder="http://127.0.0.1:3210/api/v1 或 https://api.deepseek.com/v1" />
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-lbl">默认模型 ID</label>
+            <input id="cfg-provider-model" class="ctrl-input" placeholder="gpt-5.2-codex / deepseek-chat" />
+          </div>
+          <div class="field-group">
+            <label class="field-lbl">API Key <span id="cfg-key-status" class="pill-tag"></span></label>
+            <input id="cfg-provider-key" type="password" class="ctrl-input" placeholder="留空保持已加密密钥" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span id="cfg-status-msg" class="status-line"></span>
+        <div class="inline-controls">
+          <button id="btn-test-provider" class="ghost-pill">探测 /models</button>
+          <button id="btn-save-provider" class="ghost-pill accent solid">DPAPI 加密保存</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-stack" class="toast-stack" aria-live="polite"></div>
+
+  <script src="/static/radial.js"></script>
+  <script src="/static/vision.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

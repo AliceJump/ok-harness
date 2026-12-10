@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ok-harness"
+version = "0.2.0"
+description = "Standalone dsh-style Web/Desktop Agent Coding Workbench for the ok-script ecosystem: reversible plugin runtime, Creator Mode, live vision coordinate ruler, Split template exporter, hot-reload loop, and multi-repo doctor/smoke."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.16,<1",
+]
+
+[project.scripts]
+ok-harness = "ok_harness.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+ok_harness = ["web_static/*"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+allowed-confusables = ["，", "。", "；", "：", "（", "）", "、"]
+select = ["E", "W", "F", "I", "B", "UP"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"

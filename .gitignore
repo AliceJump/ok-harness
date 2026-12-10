@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+.runtime/
+*.log
+config.json
+start.local.cmd
